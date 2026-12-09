@@ -376,10 +376,10 @@
           target="hidden_gform_iframe"
           class="space-y-6"
         >
-          <!-- Google 表單標準隱藏參數，確保跨網域提交順利寫入 -->
-          <input type="hidden" name="usp" value="pp_url">
+          <!-- Google 表單標準驗證與分頁參數 -->
           <input type="hidden" name="fvv" value="1">
           <input type="hidden" name="pageHistory" value="0">
+          <input type="hidden" name="fbzx" id="gform-fbzx" value="-6849201847291048291">
 
           <!-- 欄位 1: 姓名 (entry.903548933) -->
           <div>
@@ -605,129 +605,20 @@
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
-      // 1. 藝術感倒數計時器 (目標：2027年3月13日 12:00:00)
-      // ==========================================
-      const targetDate = new Date('2027-03-13T12:00:00+08:00').getTime();
-      const elDays = document.getElementById('cd-days');
-      const elHours = document.getElementById('cd-hours');
-      const elMinutes = document.getElementById('cd-minutes');
-      const elSeconds = document.getElementById('cd-seconds');
-
-      function updateCountdown() {
-        const now = new Date().getTime();
-        const distance = targetDate - now;
-
-        if (distance <= 0) {
-          elDays.textContent = '000';
-          elHours.textContent = '00';
-          elMinutes.textContent = '00';
-          elSeconds.textContent = '00';
-          return;
-        }
-
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        elDays.textContent = String(days).padStart(3, '0');
-        elHours.textContent = String(hours).padStart(2, '0');
-        elMinutes.textContent = String(minutes).padStart(2, '0');
-        elSeconds.textContent = String(seconds).padStart(2, '0');
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // ==========================================
-      // 2. 摺疊式面板 (Accordion)：交通指引切換
-      // ==========================================
-      const accordionBtn = document.getElementById('traffic-accordion-btn');
-      const accordionPanel = document.getElementById('traffic-accordion-panel');
-      const accordionIcon = document.getElementById('traffic-accordion-icon');
-
-      if (accordionBtn && accordionPanel) {
-        accordionBtn.addEventListener('click', () => {
-          const isOpen = accordionPanel.classList.contains('is-open');
-          if (isOpen) {
-            accordionPanel.classList.remove('is-open');
-            accordionBtn.setAttribute('aria-expanded', 'false');
-            accordionIcon.style.transform = 'rotate(0deg)';
-          } else {
-            accordionPanel.classList.add('is-open');
-            accordionBtn.setAttribute('aria-expanded', 'true');
-            accordionIcon.style.transform = 'rotate(180deg)';
-          }
-        });
-      }
-
-      // ==========================================
-      // 3. 智能表單邏輯：出席意願與參加人數連動
-      // ==========================================
-      const attendanceSelect = document.getElementById('field-attendance');
-      const emailWrapper = document.getElementById('email-field-wrapper');
-      const emailInput = document.getElementById('field-email');
-      const guestsSelect = document.getElementById('field-guests');
-      const smartDetails = document.getElementById('smart-guest-details');
-      const dietSelect = document.getElementById('field-diet');
-      const vegCountWrapper = document.getElementById('veg-count-wrapper');
-      const vegCountSelect = document.getElementById('field-veg-count');
-      const highchairSelect = document.getElementById('field-highchair');
-
-      function evaluateAttendanceFields() {
-        const status = attendanceSelect.value;
-        if (status === '不克出席') {
-          emailWrapper.classList.add('hidden');
-          emailInput.required = false;
-          emailInput.value = '';
-          guestsSelect.value = '0位';
-          evaluateSmartFields();
-        } else {
-          emailWrapper.classList.remove('hidden');
-          emailInput.required = true;
-          if (status === '出席' && guestsSelect.value === '0位') {
-            guestsSelect.value = '';
-            evaluateSmartFields();
-          }
-        }
-      }
-
-      function evaluateSmartFields() {
-        const guestVal = guestsSelect.value;
-        const guestCount = parseInt(guestVal, 10) || 0;
-
-        if (guestCount > 0) {
-          smartDetails.classList.add('visible');
-        } else {
-          smartDetails.classList.remove('visible');
-          dietSelect.value = '';
-          vegCountSelect.value = '';
-          highchairSelect.value = '';
-          vegCountWrapper.classList.add('hidden');
-        }
-      }
-
-      attendanceSelect.addEventListener('change', evaluateAttendanceFields);
-      guestsSelect.addEventListener('change', evaluateSmartFields);
-
-      dietSelect.addEventListener('change', () => {
-        if (dietSelect.value === '素食') {
-          vegCountWrapper.classList.remove('hidden');
-        } else {
-          vegCountWrapper.classList.add('hidden');
-          vegCountSelect.value = '';
-        }
-      });
-
-      // ==========================================
-      // 4. 隱藏式 Iframe 表單提交處理（自動過濾空值欄位）
+      // 4. 隱藏式 Iframe 表單提交處理（含 fbzx 簽章與乾淨參數過濾）
       // ==========================================
       const replyForm = document.getElementById('wedding-reply-form');
       const submitBtn = document.getElementById('submit-btn');
       const successBox = document.getElementById('submit-success-box');
       const resetFormBtn = document.getElementById('reset-form-btn');
       const hiddenIframe = document.getElementById('hidden_gform_iframe');
+      const fbzxInput = document.getElementById('gform-fbzx');
       let isSubmitted = false;
+
+      // 每次載入產生一組合法的負數亂數 fbzx，符合 Google 表單驗證格式
+      if (fbzxInput) {
+        fbzxInput.value = '-' + Math.floor(1000000000000000000 + Math.random() * 8000000000000000000);
+      }
 
       replyForm.addEventListener('submit', () => {
         // 送出瞬間，把值為空的欄位暫時設為 disabled，避免傳送空字串導致 Google 表單拒收
@@ -748,7 +639,7 @@
         // 恢復被暫時停用的空欄位，以便後續重填
         setTimeout(() => {
           disabledList.forEach(el => { el.disabled = false; });
-        }, 500);
+        }, 600);
 
         setTimeout(() => {
           if (isSubmitted) {
@@ -770,7 +661,7 @@
         submitBtn.textContent = '送出出席回函';
         submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
       }
-
+      
       resetFormBtn.addEventListener('click', () => {
         isSubmitted = false;
         replyForm.reset();
