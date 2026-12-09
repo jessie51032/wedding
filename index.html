@@ -489,7 +489,7 @@
                   name="entry.1055173863"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
-                  <option value="" selected>請選擇飲食需求</option>
+                  <option value="" selected>若無特殊需求可不選（或請選擇）</option>
                   <option value="葷食">葷食</option>
                   <option value="素食">素食</option>
                 </select>
@@ -605,6 +605,63 @@
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
+      // 1. 藝術感倒數計時器 (目標：2027年3月13日 12:00:00)
+      // ==========================================
+      const targetDate = new Date('2027-03-13T12:00:00+08:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          elDays.textContent = '000';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        elDays.textContent = String(days).padStart(3, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ==========================================
+      // 2. 摺疊式面板 (Accordion)：交通指引切換
+      // ==========================================
+      const accordionBtn = document.getElementById('traffic-accordion-btn');
+      const accordionPanel = document.getElementById('traffic-accordion-panel');
+      const accordionIcon = document.getElementById('traffic-accordion-icon');
+
+      if (accordionBtn && accordionPanel) {
+        accordionBtn.addEventListener('click', () => {
+          const isOpen = accordionPanel.classList.contains('is-open');
+          if (isOpen) {
+            accordionPanel.classList.remove('is-open');
+            accordionBtn.setAttribute('aria-expanded', 'false');
+            accordionIcon.style.transform = 'rotate(0deg)';
+          } else {
+            accordionPanel.classList.add('is-open');
+            accordionBtn.setAttribute('aria-expanded', 'true');
+            accordionIcon.style.transform = 'rotate(180deg)';
+          }
+        });
+      }
+
+      // ==========================================
       // 3. 智能表單邏輯：出席意願與參加人數連動
       // ==========================================
       const attendanceSelect = document.getElementById('field-attendance');
@@ -620,15 +677,12 @@
       function evaluateAttendanceFields() {
         const status = attendanceSelect.value;
         if (status === '不克出席') {
-          // 不克出席時隱藏電子信箱並取消必填，清空已填內容
           emailWrapper.classList.add('hidden');
           emailInput.required = false;
           emailInput.value = '';
-          // 自動帶入 0位 方便賓客快速送出
           guestsSelect.value = '0位';
           evaluateSmartFields();
         } else {
-          // 出席或尚未選擇時顯示電子信箱並設為必填
           emailWrapper.classList.remove('hidden');
           emailInput.required = true;
           if (status === '出席' && guestsSelect.value === '0位') {
@@ -666,7 +720,7 @@
       });
 
       // ==========================================
-      // 4. 隱藏式 Iframe 表單提交處理
+      // 4. 隱藏式 Iframe 表單提交處理（自動過濾空值欄位）
       // ==========================================
       const replyForm = document.getElementById('wedding-reply-form');
       const submitBtn = document.getElementById('submit-btn');
@@ -676,24 +730,39 @@
       let isSubmitted = false;
 
       replyForm.addEventListener('submit', () => {
+        // 送出瞬間，把值為空的欄位暫時設為 disabled，避免傳送空字串導致 Google 表單拒收
+        const allInputs = replyForm.querySelectorAll('input, select, textarea');
+        const disabledList = [];
+        allInputs.forEach(el => {
+          if (el.name && el.name.startsWith('entry.') && el.value.trim() === '') {
+            el.disabled = true;
+            disabledList.push(el);
+          }
+        });
+
         isSubmitted = true;
         submitBtn.disabled = true;
         submitBtn.textContent = '回函傳送中...';
         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-        
+
+        // 恢復被暫時停用的空欄位，以便後續重填
+        setTimeout(() => {
+          disabledList.forEach(el => { el.disabled = false; });
+        }, 500);
+
         setTimeout(() => {
           if (isSubmitted) {
             showSuccessState();
           }
         }, 1200);
       });
-
+      
       hiddenIframe.addEventListener('load', () => {
         if (isSubmitted) {
           showSuccessState();
         }
       });
-      
+
       function showSuccessState() {
         replyForm.classList.add('hidden');
         successBox.classList.remove('hidden');
