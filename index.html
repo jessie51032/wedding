@@ -549,15 +549,9 @@
             我們已經收到您的出席回函資訊。<br>
             期待在 <span class="text-morandi-charcoal font-medium">2027年3月13日</span> 與您相見！
           </p>
-          <div class="pt-4">
-            <button
-              type="button"
-              id="reset-form-btn"
-              class="px-6 py-2.5 rounded-full border border-morandi-sand/40 text-sm text-morandi-charcoal hover:bg-morandi-sand/10 transition-colors tracking-wider"
-            >
-              重新填寫或修改回函
-            </button>
-          </div>
+          <p class="pt-4 text-xs sm:text-sm text-morandi-muted leading-relaxed">
+            如有需要更動出席資訊，<br class="sm:hidden">請直接與我們聯繫，謝謝您。
+          </p>
         </div>
 
       </div>
@@ -718,7 +712,6 @@
       const replyForm = document.getElementById('wedding-reply-form');
       const submitBtn = document.getElementById('submit-btn');
       const successBox = document.getElementById('submit-success-box');
-      const resetFormBtn = document.getElementById('reset-form-btn');
       const hiddenIframe = document.getElementById('hidden_gform_iframe');
       let isSubmitted = false;
       let fallbackTimer = null;
@@ -779,18 +772,6 @@
         }
       });
 
-      resetFormBtn.addEventListener('click', () => {
-        isSubmitted = false;
-        if (fallbackTimer) {
-          clearTimeout(fallbackTimer);
-          fallbackTimer = null;
-        }
-        replyForm.reset();
-        evaluateAttendanceFields();
-        evaluateSmartFields();
-        successBox.classList.add('hidden');
-        replyForm.classList.remove('hidden');
-      });
 
     });
   </script>
