@@ -114,49 +114,49 @@
         </a>
       </nav>
     </div>
-  </header>
-
-  <!-- 3. 首頁全螢幕封面背景 (Hero Section) -->
-  <section id="hero" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
-    <!-- 背景圖片與優雅漸層遮罩（調整焦點位置避免裁切到新郎臉部） -->
-    <div class="absolute inset-0 z-0">
+  <!-- 3. 首頁封面區塊 (Hero Section)：手機版完整顯示原圖比例不裁切，電腦版維持全螢幕雜誌封面 -->
+  <section id="hero" class="relative w-full pt-16 md:pt-0 md:min-h-screen flex flex-col md:flex-row items-center justify-center overflow-hidden bg-[#f8f6f2]">
+    <!-- 背景／主視覺圖片 -->
+    <div class="relative w-full md:absolute md:inset-0 z-0">
       <img 
         src="https://i.postimg.cc/26TfXcgc/IMG-6440.jpg" 
         alt="Willy and Eileen Wedding Cover" 
         onerror="this.src='https://placehold.co/1920x1080/d4a373/ffffff?text=Willy+%26+Eileen'"
-        class="w-full h-full object-cover object-[center_18%] sm:object-[center_22%] transition-transform duration-1000"
+        class="w-full h-auto md:h-full object-contain md:object-cover md:object-[center_15%] block"
       >
-      <!-- 莫蘭迪暖陽柔光遮罩，確保文字高對比且不遮擋人臉 -->
-      <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/20 to-[#f8f6f2]"></div>
+      <!-- 手機版底部柔和過渡遮罩，讓照片自然融入下方背景 -->
+      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f8f6f2] to-transparent md:hidden"></div>
+      <!-- 電腦版全螢幕柔光遮罩 -->
+      <div class="hidden md:block absolute inset-0 bg-gradient-to-b from-black/25 via-black/20 to-[#f8f6f2]"></div>
     </div>
 
-    <!-- 封面中央主視覺文字（微調位置讓視線避開新人臉部） -->
-    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto mt-36 sm:mt-44">
-      <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-white/90 mb-4 font-serifEn">
+    <!-- 封面主視覺文字：手機版位於照片下方不遮擋畫面，電腦版疊加於照片中下方 -->
+    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto -mt-4 pb-10 md:pb-0 md:mt-52">
+      <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-morandi-sage md:text-white/90 mb-3 md:mb-4 font-serifEn">
         We Are Getting Married
       </p>
       
-      <h1 class="text-5xl sm:text-7xl md:text-8xl font-serifEn font-normal text-white tracking-wide drop-shadow-sm mb-6">
-        Willy <span class="italic font-light text-morandi-sandLight">&amp;</span> Eileen
+      <h1 class="text-4xl sm:text-6xl md:text-8xl font-serifEn font-normal text-morandi-charcoal md:text-white tracking-wide md:drop-shadow-sm mb-5 md:mb-6">
+        Willy <span class="italic font-light text-morandi-sand md:text-morandi-sandLight">&amp;</span> Eileen
       </h1>
 
-      <div class="w-16 h-[1px] bg-white/70 mx-auto mb-6"></div>
+      <div class="w-16 h-[1px] bg-morandi-sand/50 md:bg-white/70 mx-auto mb-5 md:mb-6"></div>
 
       <!-- 靈魂標語 -->
-      <p class="text-xl sm:text-2xl md:text-3xl font-serifEn italic text-white/95 tracking-wider mb-8 drop-shadow-sm">
+      <p class="text-lg sm:text-2xl md:text-3xl font-serifEn italic text-morandi-muted md:text-white/95 tracking-wider mb-7 md:mb-8 md:drop-shadow-sm">
         “You are my greatest adventure.”
       </p>
 
       <!-- 日期膠囊標籤 -->
-      <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white/20 backdrop-blur-md border border-white/35 text-white text-sm sm:text-base tracking-[0.2em]">
+      <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white md:bg-white/20 md:backdrop-blur-md border border-morandi-sand/30 md:border-white/35 text-morandi-charcoal md:text-white shadow-soft-glow md:shadow-none text-xs sm:text-base tracking-[0.2em]">
         <span>2027 . 03 . 13</span>
-        <span class="w-1 h-1 rounded-full bg-morandi-sandLight"></span>
+        <span class="w-1 h-1 rounded-full bg-morandi-sand md:bg-morandi-sandLight"></span>
         <span>SATURDAY</span>
       </div>
     </div>
 
-    <!-- 向下滑動提示 -->
-    <a href="#about" aria-label="向下瀏覽" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-morandi-charcoal/70 hover:text-morandi-sand transition-colors flex flex-col items-center gap-1.5">
+    <!-- 向下滑動提示（電腦版顯示） -->
+    <a href="#about" aria-label="向下瀏覽" class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-morandi-charcoal/70 hover:text-morandi-sand transition-colors flex-col items-center gap-1.5">
       <span class="text-[11px] tracking-[0.25em] uppercase font-serifEn">Scroll</span>
       <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -721,7 +721,7 @@
         submitBtn.disabled = true;
         submitBtn.textContent = '回函傳送中...';
         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-
+        
         // 雙重保險：確保即使 Iframe onload 較慢也能在 800ms 後顯示成功畫面
         setTimeout(() => {
           if (isSubmitted) {
@@ -729,7 +729,7 @@
           }
         }, 800);
       });
-      
+
       hiddenIframe.addEventListener('load', () => {
         if (isSubmitted) {
           showSuccessState();
@@ -743,7 +743,7 @@
         submitBtn.textContent = '送出出席回函';
         submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
       }
-      
+
       resetFormBtn.addEventListener('click', () => {
         isSubmitted = false;
         replyForm.reset();
