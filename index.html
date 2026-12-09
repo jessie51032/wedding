@@ -114,6 +114,8 @@
         </a>
       </nav>
     </div>
+  </header>
+
   <!-- 3. 首頁封面區塊 (Hero Section)：手機版完整顯示原圖比例不裁切，電腦版維持全螢幕雜誌封面 -->
   <section id="hero" class="relative w-full pt-16 md:pt-0 md:min-h-screen flex flex-col md:flex-row items-center justify-center overflow-hidden bg-[#f8f6f2]">
     <!-- 背景／主視覺圖片 -->
@@ -735,7 +737,7 @@
           showSuccessState();
         }
       });
-      
+
       function showSuccessState() {
         replyForm.classList.add('hidden');
         successBox.classList.remove('hidden');
@@ -743,7 +745,7 @@
         submitBtn.textContent = '送出出席回函';
         submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
       }
-
+      
       resetFormBtn.addEventListener('click', () => {
         isSubmitted = false;
         replyForm.reset();
