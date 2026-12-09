@@ -80,7 +80,7 @@
       margin-top: 0;
     }
     .conditional-field.visible {
-      max-height: 220px;
+      max-height: 600px;
       opacity: 1;
       margin-top: 1.5rem;
     }
@@ -474,24 +474,9 @@
           <div id="smart-guest-details" class="conditional-field">
             <div class="p-5 rounded-2xl bg-morandi-bg/80 border border-morandi-sand/20 space-y-5">
 
-              <!-- 欄位 6: 飲食需求 (entry.1055173863) & 素食人數 (entry.938120309) -->
+              <!-- 欄位 6: 素食餐點數量 (entry.938120309)；飲食需求 (entry.1055173863) 由程式依此自動帶入 -->
+              <input type="hidden" id="field-diet" name="entry.1055173863" value="">
               <div>
-                <label for="field-diet" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
-                  飲食需求 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">DIETARY PREFERENCE</span>
-                </label>
-                <select
-                  id="field-diet"
-                  name="entry.1055173863"
-                  class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
-                >
-                  <option value="" selected>若無特殊需求可不選（或請選擇）</option>
-                  <option value="葷食">葷食</option>
-                  <option value="素食">素食</option>
-                </select>
-              </div>
-
-              <!-- 素食人數 (entry.938120309) - 當選擇素食時或需要指定素食人數時填寫 -->
-              <div id="veg-count-wrapper" class="hidden">
                 <label for="field-veg-count" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
                   素食餐點數量 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">VEGETARIAN MEALS</span>
                 </label>
@@ -500,12 +485,9 @@
                   name="entry.938120309"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
-                  <option value="" selected>請選擇素食人數</option>
-                  <option value="1位">1位</option>
-                  <option value="2位">2位</option>
-                  <option value="3位">3位</option>
-                  <option value="4位">4位</option>
+                  <option value="" selected>不需要素食（全部葷食）</option>
                 </select>
+                <p class="text-xs text-morandi-muted mt-2 leading-relaxed">在您這次出席的人數中，需要幾份素食餐點？其餘將以葷食準備。</p>
               </div>
 
               <!-- 欄位 7: 是否需要兒童椅 (entry.1185484863) -->
@@ -660,10 +642,39 @@
 
       const guestsSelect = document.getElementById('field-guests');
       const smartDetails = document.getElementById('smart-guest-details');
-      const dietSelect = document.getElementById('field-diet');
-      const vegCountWrapper = document.getElementById('veg-count-wrapper');
+      const dietInput = document.getElementById('field-diet');
       const vegCountSelect = document.getElementById('field-veg-count');
       const highchairSelect = document.getElementById('field-highchair');
+
+      // Google 表單「素食餐點數量」目前最多到 4位；若之後在 Google 表單新增 5位、6位，把這個數字改大即可
+      const MAX_VEG_OPTIONS = 4;
+
+      // 依出席人數重建素食份數選項（不會超過出席人數）
+      function rebuildVegOptions(guestCount) {
+        vegCountSelect.innerHTML = '';
+        const none = document.createElement('option');
+        none.value = '';
+        none.textContent = '不需要素食（全部葷食）';
+        none.selected = true;
+        vegCountSelect.appendChild(none);
+        const max = Math.min(guestCount, MAX_VEG_OPTIONS);
+        for (let i = 1; i <= max; i++) {
+          const opt = document.createElement('option');
+          opt.value = i + '位';
+          opt.textContent = (i === guestCount) ? (i + '位（全部素食）') : (i + '位');
+          vegCountSelect.appendChild(opt);
+        }
+      }
+
+      // 依素食份數自動決定「飲食需求」：有素食份數 → 素食；沒有 → 葷食
+      function updateDiet() {
+        const guestCount = parseInt(guestsSelect.value, 10) || 0;
+        if (guestCount > 0) {
+          dietInput.value = vegCountSelect.value ? '素食' : '葷食';
+        } else {
+          dietInput.value = '';
+        }
+      }
 
       function evaluateAttendanceFields() {
         const val = attendanceSelect.value;
@@ -684,31 +695,22 @@
       }
 
       function evaluateSmartFields() {
-        const val = guestsSelect.value;
-        const guestCount = parseInt(val, 10) || 0;
+        const guestCount = parseInt(guestsSelect.value, 10) || 0;
 
         if (guestCount > 0) {
           smartDetails.classList.add('visible');
+          rebuildVegOptions(guestCount);
         } else {
           smartDetails.classList.remove('visible');
-          dietSelect.value = '';
           vegCountSelect.value = '';
           highchairSelect.value = '';
-          vegCountWrapper.classList.add('hidden');
         }
+        updateDiet();
       }
 
       attendanceSelect.addEventListener('change', evaluateAttendanceFields);
       guestsSelect.addEventListener('change', evaluateSmartFields);
-
-      dietSelect.addEventListener('change', () => {
-        if (dietSelect.value === '素食') {
-          vegCountWrapper.classList.remove('hidden');
-        } else {
-          vegCountWrapper.classList.add('hidden');
-          vegCountSelect.value = '';
-        }
-      });
+      vegCountSelect.addEventListener('change', updateDiet);
 
       // ==========================================
       // 4. 隱藏式 Iframe 原生表單提交處理
@@ -751,6 +753,7 @@
         }
 
         isSubmitted = true;
+        updateDiet();
         submitBtn.disabled = true;
         submitBtn.textContent = '回函傳送中...';
         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
