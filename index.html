@@ -436,8 +436,8 @@
             </select>
           </div>
 
-          <!-- 欄位 4: 電子信箱 (entry.264568119) -->
-          <div>
+          <!-- 欄位 4: 電子信箱 (entry.264568119) - 僅在選擇「出席」時顯示並設為必填 -->
+          <div id="email-field-wrapper" class="transition-all duration-300">
             <label for="field-email" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
               電子信箱 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">EMAIL</span>
               <span class="text-morandi-sand ml-0.5">*</span>
@@ -605,69 +605,38 @@
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
-      // 1. 倒數計時器邏輯 (目標：2027年3月13日 中午12:00)
+      // 3. 智能表單邏輯：出席意願與參加人數連動
       // ==========================================
-      const targetDate = new Date('2027-03-13T12:00:00+08:00').getTime();
-      const daysEl = document.getElementById('cd-days');
-      const hoursEl = document.getElementById('cd-hours');
-      const minutesEl = document.getElementById('cd-minutes');
-      const secondsEl = document.getElementById('cd-seconds');
-
-      function updateCountdown() {
-        const now = new Date().getTime();
-        const distance = targetDate - now;
-
-        if (distance <= 0) {
-          daysEl.textContent = '000';
-          hoursEl.textContent = '00';
-          minutesEl.textContent = '00';
-          secondsEl.textContent = '00';
-          return;
-        }
-
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        daysEl.textContent = String(days).padStart(3, '0');
-        hoursEl.textContent = String(hours).padStart(2, '0');
-        minutesEl.textContent = String(minutes).padStart(2, '0');
-        secondsEl.textContent = String(seconds).padStart(2, '0');
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // ==========================================
-      // 2. 交通指引摺疊式面板 (Accordion)
-      // ==========================================
-      const accordionBtn = document.getElementById('traffic-accordion-btn');
-      const accordionPanel = document.getElementById('traffic-accordion-panel');
-      const accordionIcon = document.getElementById('traffic-accordion-icon');
-
-      accordionBtn.addEventListener('click', () => {
-        const isOpen = accordionPanel.classList.contains('is-open');
-        if (isOpen) {
-          accordionPanel.classList.remove('is-open');
-          accordionBtn.setAttribute('aria-expanded', 'false');
-          accordionIcon.style.transform = 'rotate(0deg)';
-        } else {
-          accordionPanel.classList.add('is-open');
-          accordionBtn.setAttribute('aria-expanded', 'true');
-          accordionIcon.style.transform = 'rotate(180deg)';
-        }
-      });
-
-      // ==========================================
-      // 3. 智能表單邏輯：參加午宴人數 > 0 時顯示飲食與兒童椅
-      // ==========================================
+      const attendanceSelect = document.getElementById('field-attendance');
+      const emailWrapper = document.getElementById('email-field-wrapper');
+      const emailInput = document.getElementById('field-email');
       const guestsSelect = document.getElementById('field-guests');
       const smartDetails = document.getElementById('smart-guest-details');
       const dietSelect = document.getElementById('field-diet');
       const vegCountWrapper = document.getElementById('veg-count-wrapper');
       const vegCountSelect = document.getElementById('field-veg-count');
       const highchairSelect = document.getElementById('field-highchair');
+
+      function evaluateAttendanceFields() {
+        const status = attendanceSelect.value;
+        if (status === '不克出席') {
+          // 不克出席時隱藏電子信箱並取消必填，清空已填內容
+          emailWrapper.classList.add('hidden');
+          emailInput.required = false;
+          emailInput.value = '';
+          // 自動帶入 0位 方便賓客快速送出
+          guestsSelect.value = '0位';
+          evaluateSmartFields();
+        } else {
+          // 出席或尚未選擇時顯示電子信箱並設為必填
+          emailWrapper.classList.remove('hidden');
+          emailInput.required = true;
+          if (status === '出席' && guestsSelect.value === '0位') {
+            guestsSelect.value = '';
+            evaluateSmartFields();
+          }
+        }
+      }
 
       function evaluateSmartFields() {
         const guestVal = guestsSelect.value;
@@ -684,6 +653,7 @@
         }
       }
 
+      attendanceSelect.addEventListener('change', evaluateAttendanceFields);
       guestsSelect.addEventListener('change', evaluateSmartFields);
 
       dietSelect.addEventListener('change', () => {
@@ -710,20 +680,20 @@
         submitBtn.disabled = true;
         submitBtn.textContent = '回函傳送中...';
         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-
+        
         setTimeout(() => {
           if (isSubmitted) {
             showSuccessState();
           }
         }, 1200);
       });
-      
+
       hiddenIframe.addEventListener('load', () => {
         if (isSubmitted) {
           showSuccessState();
         }
       });
-
+      
       function showSuccessState() {
         replyForm.classList.add('hidden');
         successBox.classList.remove('hidden');
@@ -731,10 +701,11 @@
         submitBtn.textContent = '送出出席回函';
         submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
       }
-      
+
       resetFormBtn.addEventListener('click', () => {
         isSubmitted = false;
         replyForm.reset();
+        evaluateAttendanceFields();
         evaluateSmartFields();
         successBox.classList.add('hidden');
         replyForm.classList.remove('hidden');
