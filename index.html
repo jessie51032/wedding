@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Willy & Eileen | Wedding Invitation 2027.03.13</title>
-  
+
   <!-- Google Fonts: Cormorant Garamond & Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Tailwind Custom Configuration -->
   <script>
     tailwind.config = {
@@ -120,9 +120,9 @@
   <section id="hero" class="relative w-full pt-16 md:pt-0 md:min-h-screen flex flex-col md:flex-row items-center justify-center overflow-hidden bg-[#f8f6f2]">
     <!-- 背景／主視覺圖片 -->
     <div class="relative w-full md:absolute md:inset-0 z-0">
-      <img 
-        src="https://i.postimg.cc/26TfXcgc/IMG-6440.jpg" 
-        alt="Willy and Eileen Wedding Cover" 
+      <img
+        src="https://i.postimg.cc/26TfXcgc/IMG-6440.jpg"
+        alt="Willy and Eileen Wedding Cover"
         onerror="this.src='https://placehold.co/1920x1080/d4a373/ffffff?text=Willy+%26+Eileen'"
         class="w-full h-auto md:h-full object-contain md:object-cover md:object-[center_15%] block"
       >
@@ -137,7 +137,7 @@
       <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-morandi-sage md:text-white/90 mb-3 md:mb-4 font-serifEn">
         We Are Getting Married
       </p>
-      
+
       <h1 class="text-4xl sm:text-6xl md:text-8xl font-serifEn font-normal text-morandi-charcoal md:text-white tracking-wide md:drop-shadow-sm mb-5 md:mb-6">
         Willy <span class="italic font-light text-morandi-sand md:text-morandi-sandLight">&amp;</span> Eileen
       </h1>
@@ -297,8 +297,8 @@
 
           <!-- 7. 摺疊式面板 (Accordion)：交通指引 -->
           <div class="mt-10 pt-6 border-t border-morandi-sand/20 text-left">
-            <button 
-              type="button" 
+            <button
+              type="button"
               id="traffic-accordion-btn"
               aria-expanded="false"
               class="w-full py-3.5 px-5 rounded-2xl bg-morandi-bg hover:bg-morandi-sand/10 transition-colors flex items-center justify-between text-morandi-charcoal font-medium tracking-wider"
@@ -334,9 +334,9 @@
                   </div>
 
                   <!-- Google Maps 外部導航按鈕 -->
-                  <a 
-                    href="https://www.google.com/maps/search/?api=1&query=斗六三好國際酒店" 
-                    target="_blank" 
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=斗六三好國際酒店"
+                    target="_blank"
                     rel="noopener noreferrer"
                     class="w-full py-3 px-4 rounded-xl bg-morandi-sage text-white hover:bg-morandi-sageDark transition-colors flex items-center justify-center gap-2 font-medium tracking-wider shadow-sm"
                   >
@@ -369,10 +369,10 @@
         <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" style="display:none;"></iframe>
 
         <!-- 婚禮回函表單：所有輸入框皆為空值，僅綁定正確的 entry ID -->
-        <form 
+        <form
           id="wedding-reply-form"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSfXutu2zJwNzUUZMJSRIGKMm-X-Ksown9lH6rxVtfKZbA5Lrg/formResponse" 
-          method="POST" 
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfXutu2zJwNzUUZMJSRIGKMm-X-Ksown9lH6rxVtfKZbA5Lrg/formResponse"
+          method="POST"
           target="hidden_gform_iframe"
           class="space-y-6"
         >
@@ -382,11 +382,11 @@
               姓名 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">NAME</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <input 
-              type="text" 
-              id="field-name" 
-              name="entry.903548933" 
-              required 
+            <input
+              type="text"
+              id="field-name"
+              name="entry.903548933"
+              required
               placeholder="請輸入您的全名"
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal placeholder:text-morandi-muted/50 focus:outline-none focus:border-morandi-sand focus:bg-white transition-all"
             >
@@ -398,9 +398,9 @@
               親友方 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">RELATIONSHIP</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <select 
-              id="field-relation" 
-              name="entry.1339256377" 
+            <select
+              id="field-relation"
+              name="entry.1339256377"
               required
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand focus:bg-white transition-all"
             >
@@ -419,9 +419,9 @@
               出席意願 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">ATTENDANCE</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <select 
-              id="field-attendance" 
-              name="entry.948005571" 
+            <select
+              id="field-attendance"
+              name="entry.948005571"
               required
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand focus:bg-white transition-all"
             >
@@ -437,25 +437,25 @@
               電子信箱 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">EMAIL</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <input 
-              type="email" 
-              id="field-email" 
-              name="entry.264568119" 
-              required 
+            <input
+              type="email"
+              id="field-email"
+              name="entry.264568119"
+              required
               placeholder="請輸入常用電子信箱（寄送喜帖與提醒）"
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal placeholder:text-morandi-muted/50 focus:outline-none focus:border-morandi-sand focus:bg-white transition-all"
             >
           </div>
 
-          <!-- 欄位 5: 參加午宴人數 (entry.1480546187) - 控制智能欄位顯示 -->
+          <!-- 欄位 5: 參加午宴人數 (entry.1374064385) - 控制智能欄位顯示 -->
           <div>
             <label for="field-guests" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
               參加午宴人數 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">NUMBER OF GUESTS</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <select 
-              id="field-guests" 
-              name="entry.1480546187" 
+            <select
+              id="field-guests"
+              name="entry.1374064385"
               required
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand focus:bg-white transition-all"
             >
@@ -473,14 +473,14 @@
           <!-- 8. 智能連動區塊：僅在「參加午宴人數」大於 0 時顯示 -->
           <div id="smart-guest-details" class="conditional-field">
             <div class="p-5 rounded-2xl bg-morandi-bg/80 border border-morandi-sand/20 space-y-5">
-              
-              <!-- 欄位 6: 飲食需求 (entry.1055173863) & 素食人數 (entry.1374064385) -->
+
+              <!-- 欄位 6: 飲食需求 (entry.1055173863) & 素食人數 (entry.938120309) -->
               <div>
                 <label for="field-diet" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
                   飲食需求 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">DIETARY PREFERENCE</span>
                 </label>
-                <select 
-                  id="field-diet" 
+                <select
+                  id="field-diet"
                   name="entry.1055173863"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
@@ -490,14 +490,14 @@
                 </select>
               </div>
 
-              <!-- 素食人數 (entry.1374064385) - 當選擇素食時或需要指定素食人數時填寫 -->
+              <!-- 素食人數 (entry.938120309) - 當選擇素食時或需要指定素食人數時填寫 -->
               <div id="veg-count-wrapper" class="hidden">
                 <label for="field-veg-count" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
                   素食餐點數量 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">VEGETARIAN MEALS</span>
                 </label>
-                <select 
-                  id="field-veg-count" 
-                  name="entry.1374064385"
+                <select
+                  id="field-veg-count"
+                  name="entry.938120309"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
                   <option value="" selected>請選擇素食人數</option>
@@ -513,8 +513,8 @@
                 <label for="field-highchair" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
                   是否需要兒童椅 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">BABY HIGH CHAIR</span>
                 </label>
-                <select 
-                  id="field-highchair" 
+                <select
+                  id="field-highchair"
                   name="entry.1185484863"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
@@ -533,10 +533,10 @@
               給新人的祝福 <span class="font-serifEn text-xs tracking-widest text-morandi-sage uppercase ml-1">MESSAGE FOR US</span>
               <span class="text-morandi-sand ml-0.5">*</span>
             </label>
-            <textarea 
-              id="field-message" 
-              name="entry.1385840981" 
-              rows="3" 
+            <textarea
+              id="field-message"
+              name="entry.1385840981"
+              rows="3"
               required
               placeholder="寫下想對 Willy & Eileen 說的話，或任何特殊需求..."
               class="w-full px-4 py-3.5 rounded-xl bg-morandi-bg/70 border border-morandi-sand/25 text-morandi-charcoal placeholder:text-morandi-muted/50 focus:outline-none focus:border-morandi-sand focus:bg-white transition-all resize-none"
@@ -545,8 +545,8 @@
 
           <!-- 送出按鈕 -->
           <div class="pt-4">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               id="submit-btn"
               class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-morandi-sand to-[#c69260] hover:from-[#c69260] hover:to-morandi-sand text-white font-medium tracking-[0.2em] text-base shadow-soft-glow transition-all duration-300 active:scale-[0.99]"
             >
@@ -568,8 +568,8 @@
             期待在 <span class="text-morandi-charcoal font-medium">2027年3月13日</span> 與您相見！
           </p>
           <div class="pt-4">
-            <button 
-              type="button" 
+            <button
+              type="button"
               id="reset-form-btn"
               class="px-6 py-2.5 rounded-full border border-morandi-sand/40 text-sm text-morandi-charcoal hover:bg-morandi-sand/10 transition-colors tracking-wider"
             >
@@ -598,7 +598,7 @@
   <!-- 互動邏輯腳本 -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      
+
       // ==========================================
       // 1. 藝術感倒數計時器 (目標：2027年3月13日 中午 12:00)
       // ==========================================
@@ -711,7 +711,7 @@
       });
 
       // ==========================================
-      // 4. 隱藏式 Iframe + 標準 URLSearchParams 提交處理
+      // 4. 隱藏式 Iframe 原生表單提交處理
       // ==========================================
       const replyForm = document.getElementById('wedding-reply-form');
       const submitBtn = document.getElementById('submit-btn');
@@ -719,54 +719,22 @@
       const resetFormBtn = document.getElementById('reset-form-btn');
       const hiddenIframe = document.getElementById('hidden_gform_iframe');
       let isSubmitted = false;
+      let fallbackTimer = null;
 
-      replyForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const formUrl = replyForm.getAttribute('action');
-        const params = new URLSearchParams();
-
-        // 只收集有填寫值的 entry 欄位，完全不帶偽造的 fbzx
-        const fields = replyForm.querySelectorAll('input, select, textarea');
-        fields.forEach(el => {
-          if (el.name && el.name.startsWith('entry.') && el.value.trim() !== '') {
-            params.append(el.name, el.value.trim());
-          }
-        });
-
-        isSubmitted = true;
-        submitBtn.disabled = true;
-        submitBtn.textContent = '回函傳送中...';
-        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-
-        // 方式 A：透過 fetch no-cors 乾淨送出 URLSearchParams
-        fetch(formUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-          },
-          body: params.toString()
-        })
-        .then(() => {
-          showSuccessState();
-        })
-        .catch(() => {
-          // 方式 B：若瀏覽器阻擋 fetch，改用隱藏式 Iframe 原生表單提交備援
-          replyForm.submit();
-          setTimeout(showSuccessState, 1000);
-        });
-      });
-
-      hiddenIframe.addEventListener('load', () => {
-        if (isSubmitted) {
-          showSuccessState();
-        }
-      });
-      
-      function showSuccessState() {
+      function completeSubmission() {
         if (!isSubmitted) return;
         isSubmitted = false;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+
+        // 恢復所有欄位可用狀態
+        const allFields = replyForm.querySelectorAll('input, select, textarea');
+        allFields.forEach((el) => {
+          el.disabled = false;
+        });
+
         replyForm.classList.add('hidden');
         successBox.classList.remove('hidden');
         submitBtn.disabled = false;
@@ -774,8 +742,46 @@
         submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
       }
 
+      replyForm.addEventListener('submit', (e) => {
+        // 先執行瀏覽器原生必填驗證
+        if (!replyForm.checkValidity()) {
+          e.preventDefault();
+          replyForm.reportValidity();
+          return;
+        }
+
+        isSubmitted = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '回函傳送中...';
+        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+        // 暫時停用未填寫或隱藏的欄位，避免送出空字串干擾 Google 表單驗證
+        const fields = replyForm.querySelectorAll('input, select, textarea');
+        fields.forEach((el) => {
+          const isHiddenWrapper = el.closest('.hidden') !== null || el.closest('.conditional-field:not(.visible)') !== null;
+          if (isHiddenWrapper || el.value.trim() === '') {
+            el.disabled = true;
+          }
+        });
+
+        // 讓表單以原生 POST 方式送往隱藏式 Iframe，並設定逾時備援顯示完成畫面
+        fallbackTimer = setTimeout(() => {
+          completeSubmission();
+        }, 1500);
+      });
+
+      hiddenIframe.addEventListener('load', () => {
+        if (isSubmitted) {
+          completeSubmission();
+        }
+      });
+
       resetFormBtn.addEventListener('click', () => {
         isSubmitted = false;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
         replyForm.reset();
         evaluateAttendanceFields();
         evaluateSmartFields();
