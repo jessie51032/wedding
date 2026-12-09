@@ -376,6 +376,11 @@
           target="hidden_gform_iframe"
           class="space-y-6"
         >
+          <!-- Google 表單標準隱藏參數，確保跨網域提交順利寫入 -->
+          <input type="hidden" name="usp" value="pp_url">
+          <input type="hidden" name="fvv" value="1">
+          <input type="hidden" name="pageHistory" value="0">
+
           <!-- 欄位 1: 姓名 (entry.903548933) -->
           <div>
             <label for="field-name" class="block text-sm font-medium tracking-wider text-morandi-charcoal mb-2">
@@ -484,8 +489,8 @@
                   name="entry.1055173863"
                   class="w-full px-4 py-3 rounded-xl bg-white border border-morandi-sand/25 text-morandi-charcoal focus:outline-none focus:border-morandi-sand transition-all"
                 >
-                  <option value="" selected>請選擇飲食需求（預設為一般葷食）</option>
-                  <option value="一般葷食">一般葷食</option>
+                  <option value="" selected>請選擇飲食需求</option>
+                  <option value="葷食">葷食</option>
                   <option value="素食">素食</option>
                 </select>
               </div>
@@ -600,23 +605,23 @@
     document.addEventListener('DOMContentLoaded', () => {
       
       // ==========================================
-      // 1. 婚禮倒數計時器 (目標：2027年3月13日 中午 12:00:00)
+      // 1. 倒數計時器邏輯 (目標：2027年3月13日 中午12:00)
       // ==========================================
       const targetDate = new Date('2027-03-13T12:00:00+08:00').getTime();
-      const elDays = document.getElementById('cd-days');
-      const elHours = document.getElementById('cd-hours');
-      const elMinutes = document.getElementById('cd-minutes');
-      const elSeconds = document.getElementById('cd-seconds');
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
 
       function updateCountdown() {
         const now = new Date().getTime();
         const distance = targetDate - now;
 
         if (distance <= 0) {
-          elDays.textContent = '000';
-          elHours.textContent = '00';
-          elMinutes.textContent = '00';
-          elSeconds.textContent = '00';
+          daysEl.textContent = '000';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
           return;
         }
 
@@ -625,17 +630,17 @@
         const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        elDays.textContent = String(days).padStart(3, '0');
-        elHours.textContent = String(hours).padStart(2, '0');
-        elMinutes.textContent = String(minutes).padStart(2, '0');
-        elSeconds.textContent = String(seconds).padStart(2, '0');
+        daysEl.textContent = String(days).padStart(3, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
       // ==========================================
-      // 2. 摺疊式面板 (Accordion) - 交通指引
+      // 2. 交通指引摺疊式面板 (Accordion)
       // ==========================================
       const accordionBtn = document.getElementById('traffic-accordion-btn');
       const accordionPanel = document.getElementById('traffic-accordion-panel');
@@ -655,25 +660,23 @@
       });
 
       // ==========================================
-      // 3. 智能表單邏輯：人數 > 0 時顯示飲食需求與兒童椅
+      // 3. 智能表單邏輯：參加午宴人數 > 0 時顯示飲食與兒童椅
       // ==========================================
-      const attendanceSelect = document.getElementById('field-attendance');
       const guestsSelect = document.getElementById('field-guests');
-      const smartDetailsBox = document.getElementById('smart-guest-details');
+      const smartDetails = document.getElementById('smart-guest-details');
       const dietSelect = document.getElementById('field-diet');
       const vegCountWrapper = document.getElementById('veg-count-wrapper');
       const vegCountSelect = document.getElementById('field-veg-count');
       const highchairSelect = document.getElementById('field-highchair');
 
       function evaluateSmartFields() {
-        const guestVal = guestsSelect.value; // 例如 "0位", "1位", "2位"...
-        const guestNumber = parseInt(guestVal, 10) || 0;
+        const guestVal = guestsSelect.value;
+        const guestCount = parseInt(guestVal, 10) || 0;
 
-        if (guestNumber > 0) {
-          smartDetailsBox.classList.add('visible');
+        if (guestCount > 0) {
+          smartDetails.classList.add('visible');
         } else {
-          smartDetailsBox.classList.remove('visible');
-          // 當人數為 0 時清空隱藏欄位值，避免誤送
+          smartDetails.classList.remove('visible');
           dietSelect.value = '';
           vegCountSelect.value = '';
           highchairSelect.value = '';
@@ -681,27 +684,11 @@
         }
       }
 
-      // 監聽人數變更
       guestsSelect.addEventListener('change', evaluateSmartFields);
 
-      // 若賓客選擇「不克出席」，自動將人數設為 0位 並觸發智能隱藏
-      attendanceSelect.addEventListener('change', () => {
-        if (attendanceSelect.value === '不克出席') {
-          guestsSelect.value = '0位';
-          evaluateSmartFields();
-        } else if (attendanceSelect.value === '出席' && guestsSelect.value === '0位') {
-          guestsSelect.value = '1位';
-          evaluateSmartFields();
-        }
-      });
-
-      // 若選擇素食，顯示素食人數選擇器
       dietSelect.addEventListener('change', () => {
         if (dietSelect.value === '素食') {
           vegCountWrapper.classList.remove('hidden');
-          if (!vegCountSelect.value) {
-            vegCountSelect.value = '1位';
-          }
         } else {
           vegCountWrapper.classList.add('hidden');
           vegCountSelect.value = '';
@@ -723,15 +710,14 @@
         submitBtn.disabled = true;
         submitBtn.textContent = '回函傳送中...';
         submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-        
-        // 雙重保險：確保即使 Iframe onload 較慢也能在 800ms 後顯示成功畫面
+
         setTimeout(() => {
           if (isSubmitted) {
             showSuccessState();
           }
-        }, 800);
+        }, 1200);
       });
-
+      
       hiddenIframe.addEventListener('load', () => {
         if (isSubmitted) {
           showSuccessState();
